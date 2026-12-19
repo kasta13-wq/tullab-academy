@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Академия Tullab al-Haramayn — конспекты 3 потока</title>
+<meta name="claude:search" content="Главная страница конспектов курса Академии Tullab al-Haramayn, 3 поток: карточки разделов (акыда, фикх, хадис, тафсир) с прогрессом готовности, общий поиск по всем урокам и аят или хадис дня. Похоже на учебный портал или оглавление электронной тетради.">
+<style>
+:root{--bg:#f4f1ea;--s1:#fffdf8;--s2:#f8f5ee;--ink:#1d2520;--ink2:#5d6862;--line:#e3dccd;--acc:#1f5c4a;--gold:#a8802f;--q:#257de0;--h:#f47230;--track:#e9e3d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111513;--s1:#191e1b;--s2:#1f2521;--ink:#e8ebe6;--ink2:#9aa49d;--line:#2c3430;--acc:#71c3a2;--gold:#d6b46b;--q:#338ced;--h:#e76624;--track:#2a312d}}
+:root[data-theme=dark]{--bg:#111513;--s1:#191e1b;--s2:#1f2521;--ink:#e8ebe6;--ink2:#9aa49d;--line:#2c3430;--acc:#71c3a2;--gold:#d6b46b;--q:#338ced;--h:#e76624;--track:#2a312d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.serif{font-family:"Iowan Old Style","PT Serif",Georgia,serif}
+.hero{background:linear-gradient(160deg,#1f5c4a,#143a2f);color:#f4efe2}
+.hero .in{max-width:1240px;margin:0 auto;padding:44px 24px 34px}
+.hero .k{font-size:13px;opacity:.8}.hero h1{margin:6px 0 6px;font-size:clamp(32px,5vw,50px);line-height:1.05}
+.hero p{margin:0 0 22px;opacity:.85;max-width:640px}
+.search{position:relative;max-width:640px}.search input{width:100%;padding:14px 16px 14px 42px;border:0;border-radius:12px;background:#fffdf8;color:#1d2520;font:16px inherit}
+.search svg{position:absolute;left:15px;top:16px;opacity:.5;color:#1d2520}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 24px 70px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:-52px 0 26px;position:relative}
+.tile,.sec,.panel{background:var(--s1);border:1px solid var(--line);border-radius:14px}
+.tile{padding:16px 18px}.tile .l{font-size:13px;color:var(--ink2)}.tile .v{font-size:30px;font-weight:650;line-height:1.2;margin-top:2px}
+.tile .v small{font-size:13px;font-weight:500;color:var(--ink2);margin-left:4px}
+h2{font-size:20px;margin:6px 0 14px}
+.secs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin-bottom:30px}
+.sec{display:flex;flex-direction:column;padding:20px 22px;color:inherit;text-decoration:none;transition:transform .12s,border-color .12s}
+.sec:hover,.sec:focus-visible{transform:translateY(-2px);border-color:var(--acc);outline:none}
+.sec .s{font-size:13px;color:var(--gold);font-weight:600}.sec h3{margin:4px 0 6px;font-size:24px;line-height:1.15}
+.sec p{margin:0 0 16px;color:var(--ink2);font-size:14.5px}
+.sec .meta{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink2)}.sec .meta b{color:var(--ink)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
+.bar{height:7px;border-radius:4px;background:var(--track);margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.badge{font-size:12px;padding:2px 8px;border-radius:20px;background:var(--s2);border:1px solid var(--line);color:var(--ink2)}
+.row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}
+.panel{padding:20px 22px}.panel h3{margin:0 0 4px;font-size:16px}.panel .sub{font-size:13px;color:var(--ink2);margin-bottom:10px}
+.qod{background:var(--s2)}.qod .k{font-size:13px;color:var(--gold);font-weight:600}.qod blockquote{margin:10px 0;font-size:20px;line-height:1.45}
+.qod .ref{font-size:13.5px;color:var(--ink2)}.qod button{margin-top:12px;border:1px solid var(--line);background:var(--s1);color:var(--ink);border-radius:9px;padding:9px 14px;cursor:pointer;font:14px inherit;min-height:44px}
+ol.how{margin:0;padding-left:20px;font-size:14.5px}ol.how li{margin:6px 0}
+#res{display:none;margin-bottom:28px}#res.on{display:block}
+.hit{display:block;background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px;color:inherit;text-decoration:none}
+.hit:hover{border-color:var(--acc)}.hit small{color:var(--gold);font-weight:600}.hit div{font-weight:600}.hit p{margin:2px 0 0;font-size:13.5px;color:var(--ink2)}
+mark{background:#f3dc8a;color:#000;border-radius:2px}
+footer{font-size:13px;color:var(--ink2);margin-top:30px;border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:800px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.sec{transition:none}}
+</style></head><body>
+<header class="hero"><div class="in">
+ <div class="k" id="kick"></div>
+ <h1 class="serif">Конспекты уроков</h1>
+ <p>Краткие конспекты по каждому разделу курса: главная мысль урока, аяты и хадисы со ссылками, практика. Выберите раздел или найдите тему.</p>
+ <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+  <input id="q" type="search" placeholder="Поиск по всем разделам: намаз, таухид, иснад…" aria-label="Поиск по всем разделам"></div>
+</div></header>
+<main class="wrap">
+ <div class="tiles" id="tiles"></div>
+ <section id="res"><h2 id="rh"></h2><div id="hits"></div></section>
+ <h2>Разделы</h2>
+ <div class="secs" id="secs"></div>
+ <div class="row">
+  <div class="panel"><h3>Как пользоваться</h3><div class="sub">Конспект помогает повторить урок, но не заменяет его</div>
+   <ol class="how"><li>Прослушайте урок в канале Академии.</li><li>Откройте раздел и урок: главная мысль, конспект, аяты и хадисы отдельными карточками.</li><li>Отмечайте пункты практики — отметки сохраняются в вашем браузере.</li><li>Новые уроки добавляются по мере выхода.</li></ol></div>
+  <div class="panel qod" id="qod"></div>
+ </div>
+ <footer>Конспекты составлены по аудиоурокам курса и могут содержать неточности. Сверяйтесь с уроками преподавателей.</footer>
+</main>
+<script>
+{
+const D={"academy": "Академия Tullab al-Haramayn", "stream": "3 поток", "sections": [{"slug": "akyda", "name": "Акыда", "sub": "Вероубеждение", "about": "Основы веры: единобожие, имена и атрибуты Аллаха, столпы имана", "total": 4, "ready": 0, "q": 0, "h": 0, "lessons": [{"n": 1, "t": "Вступительный урок напоминание преподавателей", "idea": "", "ready": false, "text": ""}, {"n": 2, "t": "Акида 4 Правила 01", "idea": "", "ready": false, "text": ""}, {"n": 3, "t": "Урок 3", "idea": "", "ready": false, "text": ""}, {"n": 4, "t": "Акида. 4 Правила 02", "idea": "", "ready": false, "text": ""}], "quotes": []}, {"slug": "fiqh-hanbali", "name": "Ханбалитский фикх", "sub": "Исламское право", "about": "Практические нормы поклонения по ханбалитскому мазхабу", "total": 0, "ready": 0, "q": 0, "h": 0, "lessons": [], "quotes": []}, {"slug": "fiqh-shafii", "name": "Шафиитский фикх", "sub": "Исламское право", "about": "Практические нормы поклонения по шафиитскому мазхабу", "total": 0, "ready": 0, "q": 0, "h": 0, "lessons": [], "quotes": []}, {"slug": "hadith", "name": "Хадис", "sub": "Хадисоведение", "about": "Наука о хадисах и разбор хадисов Пророка ﷺ", "total": 0, "ready": 0, "q": 0, "h": 0, "lessons": [], "quotes": []}, {"slug": "tafsir", "name": "Тафсир", "sub": "Толкование Корана", "about": "Смыслы аятов и сур Корана", "total": 0, "ready": 0, "q": 0, "h": 0, "lessons": [], "quotes": []}]};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('#kick').textContent=`${D.academy} · ${D.stream}`;
+const S=D.sections,tot=S.reduce((a,s)=>a+s.total,0),rdy=S.reduce((a,s)=>a+s.ready,0),q=S.reduce((a,s)=>a+s.q,0),h=S.reduce((a,s)=>a+s.h,0);
+$('#tiles').innerHTML=[['Разделов',S.length,''],['Уроков',tot,''],['Конспектов готово',rdy,`из ${tot}`],['Аятов и хадисов',q+h,`${q} · ${h}`]]
+ .map(([l,v,s])=>`<div class="tile"><div class="l">${l}</div><div class="v">${v}${s?`<small>${s}</small>`:''}</div></div>`).join('');
+$('#secs').innerHTML=S.map(s=>{const p=s.total?Math.round(s.ready/s.total*100):0;
+ return`<a class="sec" href="${s.slug}/"><span class="s">${esc(s.sub)}</span><h3 class="serif">${esc(s.name)}</h3><p>${esc(s.about)}</p>
+ <div class="meta">${s.total?`<span><b>${s.ready}</b> из ${s.total} конспектов</span>${s.ready?`<span><i class="dot" style="background:var(--q)"></i><b>${s.q}</b> аят.</span><span><i class="dot" style="background:var(--h)"></i><b>${s.h}</b> хад.</span>`:'<span class="badge">в работе</span>'}`:'<span class="badge">готовится</span>'}</div>
+ <div class="bar"><i style="width:${p}%"></i></div></a>`}).join('');
+const all=S.flatMap(s=>s.quotes.map(x=>({...x,sec:s.name})));let qi=Math.floor(Date.now()/864e5)%Math.max(1,all.length);
+function qod(){if(!all.length){$('#qod').innerHTML='<h3>Аят дня</h3><div class="sub">Появится, когда будут готовы первые конспекты.</div>';return}
+ const x=all[qi%all.length];$('#qod').innerHTML=`<div class="k">${x.k=='quran'?'Аят':'Хадис'} дня · ${esc(x.sec)}, урок ${x.n}</div><blockquote class="serif">«${esc(x.t)}»</blockquote><div class="ref">${esc(x.ref)}</div><button id="qn" type="button">Следующий →</button>`;
+ $('#qn').onclick=()=>{qi++;qod()}}
+qod();
+function hl(t,f){const i=t.toLowerCase().indexOf(f);if(i<0)return esc(t.slice(0,160));const a=Math.max(0,i-60);return(a?'…':'')+esc(t.slice(a,i))+'<mark>'+esc(t.slice(i,i+f.length))+'</mark>'+esc(t.slice(i+f.length,i+f.length+100))+'…'}
+$('#q').addEventListener('input',e=>{const f=e.target.value.trim().toLowerCase();if(f.length<2){$('#res').classList.remove('on');return}
+ const r=[];S.forEach(s=>s.lessons.forEach(l=>{const hay=(l.t+' '+l.idea+' '+l.text);if(hay.toLowerCase().includes(f))r.push({s,l,hay})}));
+ $('#res').classList.add('on');$('#rh').textContent=r.length?`Найдено уроков: ${r.length}`:'Ничего не найдено';
+ $('#hits').innerHTML=r.slice(0,40).map(({s,l,hay})=>`<a class="hit" href="${s.slug}/#u${l.n}"><small>${esc(s.name)} · урок ${l.n}</small><div>${esc(l.t)}</div><p>${hl(hay,f)}</p></a>`).join('')});
+}
+</script></body></html>

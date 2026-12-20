@@ -140,11 +140,11 @@ function bars(svg,rows,colors,tipf,onclick){const W=svg.clientWidth||560,H=230,m
   g+=`<text x="${x+w/2}" y="${H-6}" text-anchor="middle">${i+1}</text><rect class="hit" data-i="${i}" x="${ml+i*bw}" y="${mt}" width="${bw}" height="${ph+mb}" fill="transparent" style="cursor:pointer"/>`});
  svg.innerHTML=g;svg.querySelectorAll('.hit').forEach(h=>{const i=+h.dataset.i;h.onmousemove=e=>showTip(e,tipf(i));h.onmouseleave=hideTip;h.onclick=()=>{hideTip();onclick(i)}})}
 function charts(){const Ls=D.lessons;if(WEB){$('#c1t').textContent='Моя практика по урокам';$('#c1s').textContent='Пункты «Практика на неделю»: отмечайте выполненное внутри урока';
-  bars($('#c1'),Ls.map(l=>[pdone(l),l.practice.length-pdone(l)]),[css('--acc'),css('--track')],i=>{const l=Ls[i];return l.ready?`<b>Урок ${l.n}. ${esc(l.title)}</b><br>Выполнено ${pdone(l)} из ${l.practice.length}`:`<b>Урок ${l.n}</b><br>Конспект готовится`},open);}else
+  bars($('#c1'),Ls.map(l=>[pdone(l),l.practice.length-pdone(l)]),[css('--acc'),css('--track')],i=>{const l=Ls[i];return l.ready?`<b>${l.n?"Урок "+l.n+". ":""}${esc(l.title)}</b><br>Выполнено ${pdone(l)} из ${l.practice.length}`:`<b>${l.n?"Урок "+l.n:"Вступление"}</b><br>Конспект готовится`},open);}else
  {bars($('#c1'),Ls.map(l=>[pos(l)/60,(l.dur-pos(l))/60]),[css('--acc'),css('--track')],
-  i=>{const l=Ls[i];return`<b>Урок ${l.n}. ${esc(l.title)}</b><br>Длительность ${mmss(l.dur)} · прослушано ${mmss(pos(l))} (${Math.round(pos(l)/l.dur*100)}%)`},open);}
+  i=>{const l=Ls[i];return`<b>${l.n?"Урок "+l.n+". ":""}${esc(l.title)}</b><br>Длительность ${mmss(l.dur)} · прослушано ${mmss(pos(l))} (${Math.round(pos(l)/l.dur*100)}%)`},open);}
  bars($('#c2'),Ls.map(l=>[nq(l),l.quotes.length-nq(l)]),[css('--q'),css('--h')],
-  i=>{const l=Ls[i];return l.ready?`<b>Урок ${l.n}. ${esc(l.title)}</b><br>Аятов: ${nq(l)} · хадисов и асаров: ${l.quotes.length-nq(l)}`:`<b>Урок ${l.n}</b><br>Конспект готовится`},open)}
+  i=>{const l=Ls[i];return l.ready?`<b>${l.n?"Урок "+l.n+". ":""}${esc(l.title)}</b><br>Аятов: ${nq(l)} · хадисов и асаров: ${l.quotes.length-nq(l)}`:`<b>${l.n?"Урок "+l.n:"Вступление"}</b><br>Конспект готовится`},open)}
 
 function map(){if(!D.map.length){$('#map').closest('.panel').style.display='none';$('.row3').style.gridTemplateColumns='1fr';return}$('#map').innerHTML=D.map.map(c=>`<div class="mapcol"><b>${c.name}</b><span class="s">${c.sub}</span>${c.ls.map(n=>{const l=D.lessons.find(x=>x.n==n);if(!l)return'';
  const short=l.title.replace(/^Адаб (жены )?(по отношению )?к /i,'').replace(/^Адаб /,'').replace(/^Введение.*/,'Введение');
@@ -153,13 +153,13 @@ function map(){if(!D.map.length){$('#map').closest('.panel').style.display='none
 
 const allQ=D.lessons.flatMap(l=>l.quotes.map(q=>({...q,n:l.n})));let qi=Math.floor(Date.now()/864e5)%Math.max(1,allQ.length);
 function qod(){if(!allQ.length){$('#qod').style.display='none';return}const q=allQ[qi%allQ.length];
- $('#qod').innerHTML=`<div><div class="k">${q.k=='quran'?'Аят':'Хадис'} дня · урок ${q.n}</div><blockquote class="serif">«${esc(q.t)}»</blockquote><div class="ref">${esc(q.ref)}</div></div><button id="qn">Следующий →</button>`;
+ $('#qod').innerHTML=`<div><div class="k">${q.k=='quran'?'Аят':'Хадис'} дня · ${q.n?"урок "+q.n:"вступление"}</div><blockquote class="serif">«${esc(q.t)}»</blockquote><div class="ref">${esc(q.ref)}</div></div><button id="qn">Следующий →</button>`;
  $('#qn').onclick=()=>{qi++;qod()}}
 
 function cards(filter=''){const f=filter.trim().toLowerCase();
  $('#cards').innerHTML=D.lessons.map((l,i)=>{const hay=(l.title+' '+l.idea+' '+l.html.replace(/<[^>]+>/g,' ')).toLowerCase();const hit=!f||hay.includes(f);
   const q=nq(l),h=l.quotes.length-q,p=Math.round(pos(l)/l.dur*100);
-  return`<div class="card ${l.ready?'':'pending'} ${hit?'':'hide'}" data-i="${i}"><div class="h"><span class="no">УРОК ${l.n}</span><span class="du">${WEB?'':mmss(l.dur)}</span></div>
+  return`<div class="card ${l.ready?'':'pending'} ${hit?'':'hide'}" data-i="${i}"><div class="h"><span class="no">${l.n?"УРОК "+l.n:"ВСТУПЛЕНИЕ"}</span><span class="du">${WEB?'':mmss(l.dur)}</span></div>
    <h4 class="serif">${esc(l.title)}</h4><p>${l.ready?esc(l.idea):(WEB?'Конспект готовится.':'Конспект готовится — аудио уже можно слушать.')}</p>
    <div class="meta">${l.ready?`<span><i class="dot" style="background:var(--q)"></i><b>${q}</b> аят.</span><span><i class="dot" style="background:var(--h)"></i><b>${h}</b> хад.</span><span>✓ <b>${pdone(l)}</b>/${l.practice.length}</span>`:'<span class="badge">в работе</span>'}<span style="margin-left:auto">${p?p+'%':''}</span></div>
    ${WEB?'':`<div class="pbar"><i style="width:${p}%"></i></div>`}</div>`}).join('');
@@ -174,7 +174,7 @@ $$('#sp button').forEach(b=>b.onclick=()=>setRate(+b.dataset.s));
 au.addEventListener('loadedmetadata',()=>{const p=+LS['pos'+D.lessons[cur].n]||0;if(p&&p<au.duration-5)au.currentTime=p;setRate(+LS.rate||1)});
 au.addEventListener('timeupdate',()=>{if(cur>=0&&au.currentTime>1)LS['pos'+D.lessons[cur].n]=au.currentTime});
 function open(i){const l=D.lessons[i];if(!l)return;const same=cur==i;cur=i;$('#view').classList.add('on');document.body.style.overflow='hidden';
- $('#vno').textContent=`УРОК ${l.n} ИЗ ${D.lessons.length}`+(WEB?'':` · ${mmss(l.dur)}`);$('#vt').textContent=l.title;if(!WEB&&(!same||!au.src))au.src=l.src;
+ $('#vno').textContent=`${l.n?`УРОК ${l.n} ИЗ ${D.lessons.filter(x=>x.n).length}`:"ВСТУПЛЕНИЕ"}`+(WEB?'':` · ${mmss(l.dur)}`);$('#vt').textContent=l.title;if(!WEB&&(!same||!au.src))au.src=l.src;
  $('#tabs').innerHTML=[['doc','Конспект',''],['src','Аяты и хадисы',l.quotes.length],['prac','Практика',l.practice.length]]
   .map(([k,t,c])=>`<button data-k="${k}" class="${k==tab?'on':''}">${t}${c!==''?`<span>${c}</span>`:''}</button>`).join('');
  $$('#tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.k;open(cur)});render(l);if(!same)$('#view').scrollTop=0;history.replaceState(null,'','#u'+l.n)}

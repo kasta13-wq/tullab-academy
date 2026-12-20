@@ -121,13 +121,13 @@ const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim
 function tiles(){const Ls=D.lessons,tot=Ls.reduce((a,l)=>a+l.dur,0),heard=Ls.reduce((a,l)=>a+pos(l),0);
  const pr=Ls.reduce((a,l)=>a+l.practice.length,0),pd=Ls.reduce((a,l)=>a+pdone(l),0);
  const q=Ls.reduce((a,l)=>a+nq(l),0),h=Ls.reduce((a,l)=>a+l.quotes.length-nq(l),0);
- const ready=Ls.filter(l=>l.ready).length,pc=tot?Math.round(heard/tot*100):0,th=Math.floor(tot/3600),tm=Math.round(tot%3600/60);
+ const NL=Ls.filter(l=>l.n),ready=NL.filter(l=>l.ready).length,pc=tot?Math.round(heard/tot*100):0,th=Math.floor(tot/3600),tm=Math.round(tot%3600/60);
  $('#tiles').innerHTML=[
-  ['Уроков',`${Ls.length}<small>конспектов ${ready}</small>`,ready/Ls.length],
+  ['Уроков',`${NL.length}<small>конспектов ${ready}</small>`,ready/NL.length],
   WEB?['Аятов Корана',`${q}`,null]:['Аудио всего',`${th}<small>ч</small> ${tm}<small>мин</small>`,null],
   WEB?['Хадисов и асаров',`${h}`,null]:['Прослушано',`${pc}<small>% · ${fmt(heard)}</small>`,pc/100],
   ['Практика выполнена',`${pd}<small>из ${pr}</small>`,pr?pd/pr:0],
-  WEB&&D.map.length?['Тем в разделе',`${D.map.length}<small>${D.map.map(c=>esc(c.name)).join(' · ')}</small>`,null]:WEB?['Готово конспектов',`${ready}<small>из ${Ls.length}</small>`,Ls.length?ready/Ls.length:0]:['Источников',`${q+h}<small>${q} аят. · ${h} хад.</small>`,null]
+  WEB&&D.map.length?['Тем в разделе',`${D.map.length}<small>${D.map.map(c=>esc(c.name)).join(' · ')}</small>`,null]:WEB?['Готово конспектов',`${ready}<small>из ${NL.length}</small>`,NL.length?ready/NL.length:0]:['Источников',`${q+h}<small>${q} аят. · ${h} хад.</small>`,null]
  ].map(([l,v,b])=>`<div class="tile"><div class="l">${l}</div><div class="v">${v}</div>${b!=null?`<div class="bar"><i style="width:${Math.round(b*100)}%"></i></div>`:''}</div>`).join('')}
 
 function roundTop(x,y,w,h,r){if(h<=0)return'';r=Math.min(r,h,w/2);return`M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`}
@@ -137,7 +137,7 @@ function bars(svg,rows,colors,tipf,onclick){const W=svg.clientWidth||560,H=230,m
  for(let v=0;v<=top;v+=step){const y=mt+ph-v/top*ph;g+=`<line x1="${ml}" x2="${W-8}" y1="${y}" y2="${y}" stroke="${css('--line')}"/><text x="${ml-6}" y="${y+3}" text-anchor="end">${v}</text>`}
  rows.forEach((r,i)=>{const x=ml+i*bw+(bw-w)/2;let y0=mt+ph;const last=r.reduce((k,v,j)=>v>0?j:k,-1);
   r.forEach((v,j)=>{if(v<=0)return;const hh=v/top*ph,gap=j>0?2:0;g+=`<path d="${roundTop(x,y0-hh+gap,w,hh-gap,j==last?4:0)}" fill="${colors[j]}"/>`;y0-=hh});
-  g+=`<text x="${x+w/2}" y="${H-6}" text-anchor="middle">${i+1}</text><rect class="hit" data-i="${i}" x="${ml+i*bw}" y="${mt}" width="${bw}" height="${ph+mb}" fill="transparent" style="cursor:pointer"/>`});
+  g+=`<text x="${x+w/2}" y="${H-6}" text-anchor="middle">${D.lessons[i]&&!D.lessons[i].n?"Вст":D.lessons[i]?D.lessons[i].n:i+1}</text><rect class="hit" data-i="${i}" x="${ml+i*bw}" y="${mt}" width="${bw}" height="${ph+mb}" fill="transparent" style="cursor:pointer"/>`});
  svg.innerHTML=g;svg.querySelectorAll('.hit').forEach(h=>{const i=+h.dataset.i;h.onmousemove=e=>showTip(e,tipf(i));h.onmouseleave=hideTip;h.onclick=()=>{hideTip();onclick(i)}})}
 function charts(){const Ls=D.lessons;if(WEB){$('#c1t').textContent='Моя практика по урокам';$('#c1s').textContent='Пункты «Практика на неделю»: отмечайте выполненное внутри урока';
   bars($('#c1'),Ls.map(l=>[pdone(l),l.practice.length-pdone(l)]),[css('--acc'),css('--track')],i=>{const l=Ls[i];return l.ready?`<b>${l.n?"Урок "+l.n+". ":""}${esc(l.title)}</b><br>Выполнено ${pdone(l)} из ${l.practice.length}`:`<b>${l.n?"Урок "+l.n:"Вступление"}</b><br>Конспект готовится`},open);}else
